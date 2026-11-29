@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Private site</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fafaf9,#0c0a09);--surface:light-dark(#fff,#161311);--text:light-dark(#1c1917,#f5f5f4);--muted:light-dark(#57534e,#a8a29e);--border:light-dark(#d6d3d1,#3a3532);--accent:light-dark(#0e7490,#22d3ee);--danger:light-dark(#b91c1c,#fca5a5)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.25rem;background:var(--bg);color:var(--text);font:1rem/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:min(100%,22rem)}
+form{padding:2rem 1.75rem;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+form[hidden]{display:none}
+h1{margin:0 0 .35rem;font-size:1.35rem;letter-spacing:-.02em}
+p{margin:0 0 1.5rem;color:var(--muted)}
+label{display:block;margin:0 0 .35rem;font-size:.9rem;font-weight:600}
+input{display:block;width:100%;margin:0 0 1rem;padding:.65rem .75rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{width:100%;margin-top:.5rem;padding:.7rem 1rem;border:0;border-radius:10px;background:var(--text);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}
+button:disabled{opacity:.75;cursor:progress}
+.error{margin:1rem 0 0;color:var(--danger);font-size:.9rem}
+</style>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<main>
+<form id="gate-form" hidden>
+  <h1>This site is private</h1>
+  <p>Sign in to continue.</p>
+  <label for="gate-username">Username</label>
+  <input id="gate-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+  <label for="gate-password">Password</label>
+  <input id="gate-password" name="password" type="password" autocomplete="current-password" required>
+  <button type="submit">Unlock</button>
+  <p class="error" id="gate-error" role="alert" hidden>That username and password didn't work. Try again.</p>
+</form>
+<noscript><p>This site is private. Turn on JavaScript to sign in.</p></noscript>
+</main>
+<script type="application/json" id="gate-payload">{"site":"/","kdf":{"t":3,"p":4,"m":65536,"salt":"ALtoFZ03VPf4q5bSoNl6Xg=="},"iv":"nCiwPcKc/0ivVy1N","ct":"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"}</script>
+<script src="/gate/argon2.min.js" integrity="sha384-ucC4sxuigvSaLeyhcJawckwyUdeGYHVtI5thKde7BmbSVGOVAfMvEilREY/G+pHi"></script>
+<script src="/gate/unlock.js" integrity="sha384-vE85P/UAkScoRmO0GGtsGe8PlwRXPz/msGK7Rovq2CqygRMc0qqJxrd6cjLwLD/L"></script>
+</body>
+</html>
